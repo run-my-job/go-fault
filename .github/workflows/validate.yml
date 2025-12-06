@@ -9,7 +9,7 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         go-version: [oldstable, stable]
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Install Go
         uses: actions/setup-go@v5
@@ -22,7 +22,8 @@ jobs:
       - name: Lint
         uses: golangci/golangci-lint-action@v8.0.0
       - name: Test
-        run: go test -v -race -cover -coverprofile=coverage.txt ./... | tee -a test-results.txt
+        run: go test -v -race -cover -coverprofile=coverage.txt ./... | tee -a 
+          test-results.txt
       - name: Enforce 100% Test Coverage
         run: |
           if ! grep -q "coverage: 100.0% of statements" test-results.txt; then
